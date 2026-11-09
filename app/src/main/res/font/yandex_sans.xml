@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <font-family xmlns:android="http://schemas.android.com/apk/res/android">
-
+    <font
+        android:font="@font/yandexsanstextregular"
+        android:fontStyle="normal"
+        android:fontWeight="400" />
+    <font
+        android:font="@font/yandexsanstextmedium"
+        android:fontStyle="normal"
+        android:fontWeight="500" />
 </font-family>
