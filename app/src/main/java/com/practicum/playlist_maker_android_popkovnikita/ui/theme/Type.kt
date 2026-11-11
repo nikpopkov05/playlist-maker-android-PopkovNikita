@@ -1,12 +1,20 @@
 package com.practicum.playlist_maker_android_popkovnikita.ui.theme
 
+import com.practicum.playlist_maker_android_popkovnikita.R
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 // Set of Material typography styles to start with
+
+val yandexSansFamily = FontFamily(
+    Font(R.font.yandexsanstextregular, FontWeight.Normal),
+    Font(R.font.yandexsanstextmedium, FontWeight.Medium),
+    Font(R.font.yandexsanstextbold, FontWeight.Bold)
+)
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,

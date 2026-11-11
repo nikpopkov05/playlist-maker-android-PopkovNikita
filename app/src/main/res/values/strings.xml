@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">playlist-maker-android-PopkovNikita</string>
+    <string name="share_app_text" />
+    <string name="developer_email" />
+    <string name="subject_developers" />
+    <string name="body_developers" />
+    <string name="terms_url" />
 </resources>
