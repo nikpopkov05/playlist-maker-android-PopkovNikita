@@ -13,7 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
@@ -27,11 +28,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.practicum.playlist_maker_android_popkovnikita.ui.theme.yandexSansFamily
 
-// Дата-класс для пунктов меню
-// 1. Оставляем только основной дата-класс
 data class MenuItem(
-    val icon: ImageVector,
+    val icon: ImageVector?,
     val title: String,
     val onClick: () -> Unit
 )
@@ -39,9 +39,10 @@ data class MenuItem(
 @Composable
 fun MainScreen(
     onSearchClick: () -> Unit,
-    onSettingsClick: () -> Unit
+    onMediaClick: () -> Unit,
+    onSettingsClick: () -> Unit,
+    onAgreementClick: () -> Unit
 ) {
-    // 2. Создаем список элементов меню с колбэками навигации
     val menuItems = listOf(
         MenuItem(
             icon = Icons.Default.Search,
@@ -49,9 +50,19 @@ fun MainScreen(
             onClick = onSearchClick
         ),
         MenuItem(
+            icon = Icons.Default.List,
+            title = "Медиатека",
+            onClick = onMediaClick
+        ),
+        MenuItem(
             icon = Icons.Default.Settings,
             title = "Настройки",
             onClick = onSettingsClick
+        ),
+        MenuItem(
+            icon = Icons.Default.Info,
+            title = "Пользовательское соглашение",
+            onClick = onAgreementClick
         )
     )
 
@@ -70,6 +81,7 @@ fun MainScreen(
         ) {
             Text(
                 text = "Playlist Maker",
+                fontFamily = yandexSansFamily,
                 fontWeight = FontWeight.Medium,
                 fontSize = 22.sp,
                 color = Color.White,
@@ -77,7 +89,7 @@ fun MainScreen(
             )
         }
 
-        // Список элементов меню через цикл for
+        // Список элементов меню
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -99,25 +111,21 @@ fun MenuItemRow(item: MenuItem) {
             .padding(horizontal = 16.dp, vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = item.icon,
-            contentDescription = item.title,
-            tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.width(16.dp))
+        if (item.icon != null) {
+            Icon(
+                imageVector = item.icon,
+                contentDescription = item.title,
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+        }
         Text(
             text = item.title,
-            fontWeight = FontWeight.Normal,
-            fontSize = 16.sp,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.weight(1f)
-        )
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-            contentDescription = null,
-            tint = Color.Gray,
-            modifier = Modifier.size(20.dp)
+            fontFamily = yandexSansFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = 18.sp,
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 }

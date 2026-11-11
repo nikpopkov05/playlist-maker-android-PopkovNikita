@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,14 +39,14 @@ fun SettingsScreen(
     onBackClick: () -> Unit
 ) {
     val context = LocalContext.current
-    var darkThemeEnabled by remember { mutableStateOf(false) } // В последующих спринтах здесь будет подключение к ViewModel / SharedPreferences
+    var darkThemeEnabled by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Фирменная шапка экрана настроек
+        // Шапка экрана настроек
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -66,7 +67,7 @@ fun SettingsScreen(
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Настройки",
+                    text = stringResource(R.string.menu_settings),
                     fontWeight = FontWeight.Medium,
                     fontSize = 22.sp,
                     color = Color.White
@@ -74,13 +75,13 @@ fun SettingsScreen(
             }
         }
 
-        // Содержимое экрана настроек
+        // Содержимое
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(vertical = 16.dp, horizontal = 16.dp)
         ) {
-            // 1. Тёмная тема (Switch)
+            // 1. Тёмная тема
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -101,32 +102,39 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Получаем строки из ресурсов для Intent-ов
+            val shareText = "https://practicum.yandex.ru/"
+            val supportEmail = stringResource(R.string.support_email)
+            val supportSubject = stringResource(R.string.support_subject)
+            val supportBody = stringResource(R.string.support_text)
+            val offerUrl = stringResource(R.string.offer_url)
+
             // 2. Поделиться приложением
-            SettingsItem(title = "Поделиться приложением") {
+            SettingsItem(title = stringResource(R.string.share_app)) {
                 val shareIntent = Intent().apply {
                     action = Intent.ACTION_SEND
                     type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, "https://practicum.yandex.ru/") // Ссылка из ТЗ
+                    putExtra(Intent.EXTRA_TEXT, shareText)
                 }
                 context.startActivity(Intent.createChooser(shareIntent, "Поделиться через"))
             }
 
             // 3. Написать в поддержку
-            SettingsItem(title = "Написать в поддержку") {
+            SettingsItem(title = stringResource(R.string.write_support)) {
                 val supportIntent = Intent(Intent.ACTION_SENDTO).apply {
                     data = Uri.parse("mailto:")
-                    putExtra(Intent.EXTRA_EMAIL, arrayOf("student@yandex.ru")) // Почта поддержки
-                    putExtra(Intent.EXTRA_SUBJECT, "Сообщение разработчикам и разработчицам приложения Playlist Maker")
-                    putExtra(Intent.EXTRA_TEXT, "Спасибо разработчикам и разработчицам за крутое приложение!")
+                    putExtra(Intent.EXTRA_EMAIL, arrayOf(supportEmail))
+                    putExtra(Intent.EXTRA_SUBJECT, supportSubject)
+                    putExtra(Intent.EXTRA_TEXT, supportBody)
                 }
                 context.startActivity(supportIntent)
             }
 
             // 4. Пользовательское соглашение
-            SettingsItem(title = "Пользовательское соглашение") {
+            SettingsItem(title = stringResource(R.string.menu_agreement)) {
                 val agreementIntent = Intent(
                     Intent.ACTION_VIEW,
-                    Uri.parse("https://yandex.ru/legal/practicum_offer/") // Ссылка на оферту по ТЗ
+                    Uri.parse(offerUrl)
                 )
                 context.startActivity(agreementIntent)
             }
@@ -134,7 +142,6 @@ fun SettingsScreen(
     }
 }
 
-// Вспомогательный компонент для кликабельных строк меню настроек
 @Composable
 fun SettingsItem(title: String, onClick: () -> Unit) {
     Box(
