@@ -15,7 +15,7 @@
 
         <!-- Главный экран -->
         <activity
-            android:name=".ui.activity.TrackActivity"
+            android:name="MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
