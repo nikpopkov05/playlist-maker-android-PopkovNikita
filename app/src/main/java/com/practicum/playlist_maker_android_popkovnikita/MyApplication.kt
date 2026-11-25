@@ -18,9 +18,10 @@ class MyApplication : Application() {
             val viewModelModule = module {
                 viewModel {
                     SearchViewModel(get())
+                }
+                viewModel {
                     TrackViewModel(get())
                 }
-
             }
             modules(repositoryModule, viewModelModule)
         }
