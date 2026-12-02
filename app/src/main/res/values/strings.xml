@@ -16,4 +16,8 @@
 
     <!-- Ссылка на оферту -->
     <string name="offer_url">https://yandex.ru/legal/practicum_offer/</string>
+
+    <string name="no_tracks_found">Ничего не найдено</string>
+    <string name="check_connection">Проверьте подключение к интернету</string>
+    <string name="arrow_forward">Перейти к треку</string>
 </resources>

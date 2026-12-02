@@ -9,4 +9,9 @@ class TrackSearchInteractorImpl(private val repository: TracksRepository) : Trac
     override fun searchTracks(expression: String): List<Track> {
         return repository.searchTracks(expression)
     }
+
+    suspend fun loadSomeData(): List<Track> {
+        return repository.loadSomeData()
+    }
+
 }
