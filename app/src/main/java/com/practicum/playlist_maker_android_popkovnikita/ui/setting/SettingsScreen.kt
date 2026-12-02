@@ -36,7 +36,8 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun SettingsScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onNavigateBack: () -> Boolean
 ) {
     val context = LocalContext.current
     var darkThemeEnabled by remember { mutableStateOf(false) }

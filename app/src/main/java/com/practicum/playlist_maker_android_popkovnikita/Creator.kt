@@ -7,7 +7,7 @@ import com.practicum.playlist_maker_android_popkovnikita.domain.api.TracksReposi
 import com.practicum.playlist_maker_android_popkovnikita.domain.impl.TrackSearchInteractorImpl
 
 object Creator {
-    private fun getTracksRepository(): TracksRepository {
+    fun getTracksRepository(): TracksRepository {
         return TracksRepositoryImpl(RetrofitNetworkClient())
     }
 

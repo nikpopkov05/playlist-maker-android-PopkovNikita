@@ -8,7 +8,7 @@ import kotlinx.coroutines.delay
 
 class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRepository {
 
-    val tracksDto = listOf<TrackDto>(
+    val tracksDto = listOf(
         TrackDto(1, "Yesterday (Remastered 2009)", "The Beatles", 125000L),
         TrackDto(2, "Here Comes The Sun (Remastered...)", "The Beatles", 187000L),
         TrackDto(3, "No Reply", "The Beatles", 152000L),
@@ -19,11 +19,7 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
         TrackDto(8, "Come Together", "The Beatles", 259000L)
     )
 
-    override suspend fun searchTracksContains(expression: String): List<Track> {
-        // Имитация обращения по сети. Задержка 3 секунды
-        delay(3000)
-
-        // Фильтруем локальный список tracksDto по вхождению expression
+    private fun filterTracks(expression: String): List<Track> {
         return tracksDto
             .filter { track ->
                 track.trackName.contains(expression, ignoreCase = true) ||
@@ -38,7 +34,13 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
     }
 
     override fun searchTracks(expression: String): List<Track> {
-        TODO("Not yet implemented")
+        return filterTracks(expression)
+    }
+
+    override suspend fun searchTracksContains(expression: String): List<Track> {
+        // Имитация обращения по сети. Задержка 3 секунды
+        delay(3000)
+        return filterTracks(expression)
     }
 
     override suspend fun loadSomeData(): List<Track> {
@@ -48,6 +50,4 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
     override suspend fun loadTrackDetail(trackId: Long): Track {
         TODO("Not yet implemented")
     }
-    // Остальной код репозитория
-
 }

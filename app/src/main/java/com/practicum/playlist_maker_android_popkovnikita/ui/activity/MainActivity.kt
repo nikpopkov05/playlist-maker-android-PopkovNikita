@@ -1,7 +1,9 @@
 package com.practicum.playlist_maker_android_popkovnikita
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,23 +13,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.google.gson.Gson
-import com.practicum.playlist_maker_android_popkovnikita.ui.view_model.SearchViewModel
 import com.practicum.playlist_maker_android_popkovnikita.ui.theme.PlaylistmakerandroidPopkovNikitaTheme
-import org.koin.androidx.viewmodel.ext.android.viewModel
-
+import com.practicum.playlist_maker_android_popkovnikita.ui.view_model.SearchViewModel
 
 class MainActivity : ComponentActivity() {
-    private val searchViewModel: SearchViewModel by viewModel()
+    private val searchViewModel by viewModels<SearchViewModel> {
+        SearchViewModel.getViewModelFactory(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
-            PlaylistmakerandroidPopkovNikitaTheme() {
+            PlaylistmakerandroidPopkovNikitaTheme {
+                val navController = rememberNavController()
+                val gson = remember { Gson() }
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     PlaylistHost(
                         modifier = Modifier.padding(innerPadding),
-                        navController = rememberNavController(),
-                        gson = remember { Gson() },
-                        startDestination = "main",
+                        startDestination = Screen.MAIN.route,
+                        navController = navController,
+                        gson = gson,
                         searchViewModel = searchViewModel
                     )
                 }
@@ -35,11 +42,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
 class SearchActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // Временный текст для проверки экрана[cite: 13]
+            // Временный текст для проверки экрана
             Text(text = "Поиск")
         }
     }
@@ -49,7 +57,7 @@ class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // Временный текст для проверки экрана[cite: 13]
+            // Временный текст для проверки экрана
             Text(text = "Настройки")
         }
     }

@@ -9,21 +9,18 @@ import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
 import org.koin.dsl.module
 
+private val viewModelModule = module {
+    viewModel {
+        SearchViewModel(tracksRepository = get())
+    }
+    viewModel {
+        TrackViewModel(repository = get())
+    }
+}
+
 class MyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        startKoin {
-            androidContext(this@MyApplication)
-            val viewModelModule = module {
-                viewModel {
-                    SearchViewModel(get())
-                }
-                viewModel {
-                    TrackViewModel(get())
-                }
-            }
-            modules(repositoryModule, viewModelModule)
-        }
     }
 }
